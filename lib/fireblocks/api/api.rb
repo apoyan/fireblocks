@@ -89,6 +89,10 @@ module Fireblocks
         )
       end
 
+      def get_transfer(transaction_id)
+        Request.get(path: "/v1/transactions/#{transaction_id}")
+      end
+
       def estimate_network_fee(asset_id:, source:, destination:, amount: 0.0)
         Request.post(
           body: { operation: 'TRANSFER', amount: amount, assetId: asset_id, source: source, destination: destination },
