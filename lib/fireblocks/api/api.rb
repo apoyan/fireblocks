@@ -34,6 +34,13 @@ module Fireblocks
         )
       end
 
+      def set_auto_fuel(vault_account_id, auto_fuel:)
+        Request.post(
+          body: { autoFuel: auto_fuel },
+          path: "/v1/vault/accounts/#{vault_account_id}/set_auto_fuel"
+        )
+      end
+
       def get_vault_account_asset(vault_account_id, asset_id)
         Request.get(path: "/v1/vault/accounts/#{vault_account_id}/#{asset_id}")
       end
@@ -91,6 +98,10 @@ module Fireblocks
 
       def get_transfer(transaction_id)
         Request.get(path: "/v1/transactions/#{transaction_id}")
+      end
+
+      def get_transactions_by_external_id(external_tx_id)
+        Request.get(path: "/v1/transactions/external_tx_id/#{external_tx_id}")
       end
 
       def estimate_network_fee(asset_id:, source:, destination:, amount: 0.0)
